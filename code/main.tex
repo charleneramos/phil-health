@@ -1,0 +1,208 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+%\doublespacing
+
+\title{Identifying Constraints to HPV Vaccination Uptake in Low-Income Philippine LGUs}
+\author{Charlene R. Ramos}
+\date{March 6, 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Motivation}
+
+Cervical cancer is the second leading cause of cancer death among Filipino women, with approximately 7,900 new cases and 4,000 deaths annually \citep{WHO2024}. The World Health Organization's 90--70--90 elimination strategy targets 90 percent HPV vaccination coverage among girls by 2030, yet the Philippines' national coverage remains far below this threshold. The Department of Health provides free HPV vaccination to Grade~4 students through a school-based immunization program, but uptake remains sharply uneven across local government units (LGUs), with particularly low rates in poorer peri-urban and rural jurisdictions where preventable disease risk is highest \citep{Collado2019}. Understanding which constraints bind most strongly in these low-uptake settings is essential for cost-effective policy design.
+
+This proposal seeks funding for a pilot cluster-randomized study in low-income LGUs surrounding Metro Manila---in Rizal, Bulacan, Cavite, and Laguna provinces---to identify whether trust and misinformation, consent frictions, or last-mile delivery failures constitute the primary binding constraint to HPV vaccination uptake, and whether these constraints operate as complements or substitutes. The study is planned, partnerships are in place, and implementation is ready to begin during the upcoming school immunization cycle.
+
+\section*{Background and Contribution}
+
+Three classes of constraints may explain low vaccination uptake in these settings. First, parental mistrust of vaccine information sources---intensified in the Philippines by the 2017 Dengvaxia controversy, which severely damaged public confidence in government immunization programs \citep{Larson2018}---may reduce perceived benefits of vaccination even when services are free. A growing literature in development economics demonstrates that the identity and credibility of information sources can substantially affect health behavior \citep{Dupas2011, Alatas2019, Banerjee2020}. For vaccination specifically, trust in healthcare providers is among the strongest predictors of uptake \citep{Zha2025}, and community-level engagement strategies have shown promise in other LMIC settings \citep{AbereseAko2023}.
+
+Second, even when parents hold favorable attitudes, administrative frictions such as lengthy consent forms, unclear schedules, and active opt-in requirements can prevent intentions from translating into action. The behavioral economics literature documents substantial effects of simplification, defaults, and implementation planning on vaccination behavior \citep{Milkman2021, Brewer2017, Giese2023}. In a 2$\times$2 factorial RCT, \citet{Giese2023} found that ease-of-access nudges significantly increased vaccination-related behavior among hesitant individuals, while risk-related information alone did not.
+
+Third, supply-side failures---canceled vaccination sessions, insufficient staffing, limited follow-up for absent students---can prevent vaccination even when parents consent \citep{Mallari2020}. The health service delivery literature emphasizes that demand-side interventions may have limited impact when supply-side execution is unreliable \citep{Banerjee2010, Das2014}.
+
+Existing administrative data in the Philippines cannot distinguish which of these constraints binds most strongly in practice. This study's contribution is to experimentally decompose uptake into demand-side components (trust and friction) and supply-side components (delivery capacity), using a factorial design that identifies not only main effects but also the interaction structure among constraints. This diagnostic approach can inform whether the Department of Health should prioritize information campaigns, process reform, or operational support---or some combination---when allocating limited resources.
+
+\section*{Conceptual Framework}
+
+From an economic perspective, vaccination requires two conditions to be jointly satisfied: parental demand reflected in consent and successful delivery reflected in execution of vaccination sessions. Observed uptake for child $i$ in school $s$ can be written as
+\[
+Y_{is} = D_{is} \times S_s,
+\]
+where $D_{is} \in \{0,1\}$ indicates parental consent and $S_s \in \{0,1\}$ indicates successful execution of a vaccination session at school $s$.
+
+Parental consent is modeled as a latent utility decision
+\[
+U_{is} = B_0 \cdot g(\psi_{is}) - C_{is} - \tau_{is},
+\]
+where $B_0$ denotes baseline perceived benefits of vaccination, $g(\psi_{is})$ is a decreasing function of mistrust or misinformation $\psi_{is}$ with $g'(\cdot) < 0$, $C_{is}$ denotes monetary costs (approximately zero in this context), and $\tau_{is}$ captures transaction or friction costs such as paperwork, time, and attention. Consent occurs when
+\[
+D_{is} = \mathbb{1}\{U_{is} \geq 0\}.
+\]
+The trust or messenger intervention reduces $\psi_{is}$ by increasing source credibility, thereby increasing perceived benefits and consent. The consent-friction intervention reduces $\tau_{is}$, allowing trusted information to translate into action.
+
+Delivery success depends on the operational capacity of vaccination teams. Let delivery success be probabilistic such that
+\[
+\Pr(S_s = 1) = h(K_s),
+\]
+where $K_s$ denotes operational capacity and $h'(\cdot) > 0$. We define potential operational capacity under conditional operational support as
+\[
+K_s(1) = K_{0,s} + \kappa, \qquad K_s(0) = K_{0,s},
+\]
+where $K_{0,s}$ denotes baseline capacity and $\kappa > 0$ captures the increase in capacity induced by conditional operational support. Observed capacity is given by
+\[
+K_s = K_s(0) + C_s\bigl(K_s(1) - K_s(0)\bigr),
+\]
+where $C_s \in \{0,1\}$ indicates eligibility for conditional operational support. Support is released only upon verification that vaccination sessions and required follow-up activities are executed, ensuring that the intervention relaxes delivery constraints without conditioning on outcomes.
+
+Expected vaccination uptake can therefore be written as
+\[
+\mathbb{E}[Y_{is}] = \Pr(D_{is} = 1) \times \Pr\bigl(S_s(C_s) = 1\bigr).
+\]
+This formulation implies that even when trusted information increases consent, delivery constraints may limit realized uptake. It also implies that trust, friction, and delivery constraints may operate as complements or substitutes. The marginal effect of increasing consent on expected uptake satisfies
+\[
+\frac{\partial \mathbb{E}[Y_{is}]}{\partial \Pr(D_{is} = 1)} = \Pr\bigl(S_s(C_s) = 1\bigr),
+\]
+which is small when delivery probability is low. This comparative static motivates the factorial design: testing demand-side interventions in isolation may understate their potential if supply-side constraints bind, while relaxing delivery constraints alone may have limited impact if parental consent remains low. The interaction between demand- and supply-side treatments is therefore a first-order empirical question.
+
+\section*{Research Design}
+
+The study implements a $2 \times 2$ factorial cluster-randomized pilot across approximately 8--10 LGUs, each contributing 4 public elementary schools, for a total of 32--40 schools. Randomization occurs at the school level with blocking within LGU to control for local governance, socio-economic conditions, and health system capacity. This follows the hierarchical factorial CRT framework of \citet{Tian2022}. Schools are assigned to one of four arms:
+
+\begin{enumerate}
+    \item \textbf{Control}: Existing consent forms, messaging, and delivery procedures.
+    \item \textbf{Trust/messenger}: Vaccine information delivered with joint endorsement from school personnel and local health workers, explicitly designed to increase source credibility. Materials address common misconceptions about vaccine safety and fertility using locally trusted voices.
+    \item \textbf{Consent-friction reduction}: Simplified one-page consent form, a clearly stated default vaccination date, and structured same-day consent collection, drawing on evidence that simplification and implementation planning increase follow-through \citep{Milkman2021, Brewer2017}.
+    \item \textbf{Combined}: Both trust and friction interventions.
+\end{enumerate}
+
+In a pre-specified subset of 2--3 of the most remote rural LGUs (contributing 8--12 schools), the pilot additionally tests a delivery-side intervention: vaccination teams receive conditional operational support---covering transport, printing, and overtime---released only upon verification that scheduled vaccination sessions and follow-up activities are executed. This cross-cutting supply-side component is not factorially crossed with the demand-side arms due to the limited number of eligible remote LGUs, but allows within-LGU comparison of demand-side effects in settings with relaxed versus binding delivery constraints.
+
+\subsection*{Outcomes and Data}
+
+The primary outcome is administratively verified HPV vaccination uptake, measured by matching school enrollment rosters to vaccination logs maintained by municipal or city health offices. Secondary outcomes include consent form return rates, attendance on vaccination day, completion of the two-dose schedule, and implementation fidelity (measured via checklists completed by field coordinators). All outcomes use existing administrative data sources; no new household surveys are required.
+
+\subsection*{Sample Size and Pilot Objectives}
+
+With 32--40 schools and an estimated 50--100 Grade~4 students per school (1,600--4,000 students), the pilot is not designed to produce definitive impact estimates. Rather, its objectives are to: (a) estimate baseline uptake rates and intra-cluster correlations to inform power calculations for a subsequent full-scale trial; (b) assess whether treatment effects are in the expected direction and of plausible magnitude; (c) evaluate implementation fidelity, contamination risk across schools within LGUs, and operational feasibility; and (d) identify which constraint---trust, friction, or delivery---appears to bind most strongly, guiding the design of the scaled trial. Pre-specified decision rules will determine progression: the pilot will be considered informative for scale-up if implementation fidelity exceeds 80 percent across treatment arms and if contamination between schools within LGUs is below a pre-specified threshold. A pre-analysis plan will be registered prior to implementation.
+
+\section*{Interpreting Results and Pathways to Scale}
+
+The factorial design generates policy-relevant evidence under multiple possible outcomes. If the trust/messenger intervention produces large effects and friction reduction adds little, misinformation is the binding constraint and policy should prioritize credible information campaigns. If friction reduction dominates, demand exists but administrative barriers block action, pointing toward process reform. If the combined arm shows super-additive effects, trust and friction are complements. If neither demand-side intervention moves uptake but the delivery intervention does, the binding constraint is on the supply side. Each configuration has distinct and actionable policy implications.
+
+All interventions are embedded in the existing school-based immunization system and require no new infrastructure: trust materials use existing personnel as messengers, the simplified consent form replaces the existing form, and operational support works through existing vaccination teams. If effective, these interventions can be incorporated into Department of Health operational guidelines at minimal marginal cost, enabling rollout to all LGUs implementing the school-based program. The factorial design identifies which combination yields the highest uptake per peso spent, directly informing cost-effective national scale-up. Conditional on pilot results, the researcher plans to seek funding for a fully powered trial from J-PAL's Health Initiative, 3ie, or comparable funders.
+
+\section*{Timeline}
+
+The pilot runs over five months, timed to align with the school-based immunization calendar: (1) finalize LGU partnerships, randomization, and training; (2) distribute intervention materials and collect consent forms; (3) vaccination campaign days; (4) mop-up sessions and fidelity data collection; (5) data reconciliation, cleaning, and preliminary analysis. No exploratory travel is required; the researcher has existing relationships with LGU health offices and school administrators in the target provinces.
+
+\section*{Ethics and Budget}
+
+The study protocol will be submitted for IRB review at [institution name] prior to implementation. The interventions modify only the information and administrative process through which parents make consent decisions---they do not alter the vaccine, medical procedures, or clinical protocols. The study uses existing administrative records and does not collect new personal data from children or families.
+
+The total budget request is \$[XX,XXX]. Vaccine procurement and service delivery are financed through existing government programs and are not included. Major cost categories include: (1) short-term research assistance and field coordination; (2) printing of messaging materials, simplified consent forms, and fidelity checklists; (3) local travel for monitoring visits; (4) data cleaning and analysis; and (5) conditional operational support to vaccination teams in remote LGUs, released only upon verification that sessions are executed. No funds are requested for large-scale surveys, capital equipment, outcome-based incentives, international travel, or indirect costs.
+
+\section*{Researcher Background}
+
+The researcher is a PhD student in economics at [university] advised by [advisor name]. Prior field experience includes [specific project/country/role], which involved [collaboration with government partners / implementation of cluster-randomized designs / management of administrative data / supervision of field teams]. The researcher is fluent in Filipino and English and has conducted preliminary fieldwork in the target provinces, including discussions with LGU health officials and school administrators that confirmed access to school rosters and vaccination logs, feasibility of school-level randomization, and partner willingness to participate in the pilot. [Additional specific experience relevant to project execution.]
+
+\bibliographystyle{aer}
+
+\begin{thebibliography}{99}
+
+\bibitem[Aberese-Ako et al.(2023)]{AbereseAko2023}
+Aberese-Ako, M., Ebelin, W., Doegah, P.~T., et al. (2023).
+\newblock Promoting COVID-19 vaccine acceptance through community engagement: An ethnographic study in Ghana.
+\newblock \textit{Advances in Public Health}, 2023, 3626862.
+
+\bibitem[Aggarwal et al.(2024)]{Aggarwal2024}
+Aggarwal, S., Agarwal, P., \& Gupta, N. (2024).
+\newblock A comprehensive narrative review of challenges and facilitators in the implementation of various HPV vaccination programs worldwide.
+\newblock \textit{Cancer Medicine}, 13, e6862.
+
+\bibitem[Alatas et al.(2019)]{Alatas2019}
+Alatas, V., Banerjee, A., Hanna, R., Olken, B.~A., \& Tobias, J. (2019).
+\newblock Targeting the poor: Evidence from a field experiment in Indonesia.
+\newblock \textit{American Economic Review}, 102(4), 1206--1240.
+
+\bibitem[Banerjee et al.(2010)]{Banerjee2010}
+Banerjee, A.~V., Duflo, E., Glennerster, R., \& Kothari, D. (2010).
+\newblock Improving immunisation coverage in rural India: Clustered randomised controlled evaluation of immunisation campaigns with and without incentives.
+\newblock \textit{BMJ}, 340, c2220.
+
+\bibitem[Banerjee et al.(2020)]{Banerjee2020}
+Banerjee, A., Chandrasekhar, A.~G., Duflo, E., \& Jackson, M.~O. (2020).
+\newblock Using gossips to spread information: Theory and evidence from two randomized controlled trials.
+\newblock \textit{Review of Economic Studies}, 86(6), 2453--2490.
+
+\bibitem[Brewer et al.(2017)]{Brewer2017}
+Brewer, N.~T., Chapman, G.~B., Rothman, A.~J., Leask, J., \& Kempe, A. (2017).
+\newblock Increasing vaccination: Putting psychological science into action.
+\newblock \textit{Psychological Science in the Public Interest}, 18(3), 149--207.
+
+\bibitem[Collado(2019)]{Collado2019}
+Collado, Z.~C. (2019).
+\newblock Challenges in public health facilities and services: Evidence from a geographically isolated and disadvantaged area in the Philippines.
+\newblock \textit{Journal of Global Health Reports}, 3.
+
+\bibitem[Das and Hammer(2014)]{Das2014}
+Das, J., \& Hammer, J. (2014).
+\newblock Quality of primary care in low-income countries: Facts and economics.
+\newblock \textit{Annual Review of Economics}, 6, 525--553.
+
+\bibitem[Dupas(2011)]{Dupas2011}
+Dupas, P. (2011).
+\newblock Health behavior in developing countries.
+\newblock \textit{Annual Review of Economics}, 3, 425--449.
+
+\bibitem[Giese et al.(2023)]{Giese2023}
+Giese, H., Neth, H., Wegwarth, O., Gaissmaier, W., \& Stok, F.~M. (2023).
+\newblock How to convince the vaccine-hesitant? An ease-of-access nudge, but not risk-related information increased Covid vaccination-related behaviors in the unvaccinated.
+\newblock \textit{Applied Psychology: Health and Well-Being}, 16(1), 198--215.
+
+\bibitem[Larson et al.(2018)]{Larson2018}
+Larson, H.~J., Hartigan-Go, K., \& de Figueiredo, A. (2018).
+\newblock Vaccine confidence plummets in the Philippines following dengue vaccine scare: Why it matters to pandemic preparedness.
+\newblock \textit{Human Vaccines \& Immunotherapeutics}, 15(3), 625--627.
+
+\bibitem[Mallari et al.(2020)]{Mallari2020}
+Mallari, E., Lasco, G., Sayman, D.~J., et al. (2020).
+\newblock Connecting communities to primary care: A qualitative study on the roles, motivations and lived experiences of community health workers in the Philippines.
+\newblock \textit{BMC Health Services Research}, 20(1), 860.
+
+\bibitem[Milkman et al.(2021)]{Milkman2021}
+Milkman, K.~L., Patel, M.~S., Gandhi, L., et al. (2021).
+\newblock A megastudy of text-based nudges encouraging patients to get vaccinated at an upcoming doctor's appointment.
+\newblock \textit{Proceedings of the National Academy of Sciences}, 118(20), e2101165118.
+
+\bibitem[Tian et al.(2022)]{Tian2022}
+Tian, Z., Esserman, D., Tong, G., et al. (2022).
+\newblock Sample size calculation in hierarchical 2$\times$2 factorial trials with unequal cluster sizes.
+\newblock \textit{Statistics in Medicine}, 41(4), 645--664.
+
+\bibitem[Ver et al.(2021)]{Ver2021}
+Ver, A.~T., Notarte, K.~I., Velasco, J.~V., et al. (2021).
+\newblock A systematic review of the barriers to implementing human papillomavirus vaccination programs in low- and middle-income countries in the Asia-Pacific.
+\newblock \textit{Asia-Pacific Journal of Clinical Oncology}, 17(6), 530--545.
+
+\bibitem[WHO(2024)]{WHO2024}
+World Health Organization. (2024).
+\newblock Cervical cancer elimination initiative: Philippines country profile.
+
+\bibitem[Zha et al.(2025)]{Zha2025}
+Zha, P., Qureshi, R., Mahat, G., et al. (2025).
+\newblock Trust in information sources and COVID-19 vaccine uptake.
+\newblock \textit{Public Health Challenges}, 4(4).
+
+\end{thebibliography}
+
+\end{document}

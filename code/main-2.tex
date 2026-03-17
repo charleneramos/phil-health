@@ -1,0 +1,107 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+% Indicator function command (no extra package needed)
+\newcommand{\ind}{\mathbf{1}}
+\usepackage[authoryear]{natbib}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\doublespacing
+
+\title{Promoting Women's Health in the Philippines}
+\author{Charlene R. Ramos}
+\date{March 2026}
+
+\begin{document}
+\maketitle
+
+Cervical cancer is the second leading cause of cancer death among Filipino women, with approximately 7,900 new cases and 4,000 deaths annually \citep{ICOIARC2023}. The World Health Organization's 90--70--90 elimination strategy targets 90 percent human papillomavirus (HPV) vaccination coverage among girls by 2030, yet national coverage in the Philippines remains far below this threshold \citep{WHO2021}. The Department of Health provides free HPV vaccination to Grade~4 students through a school-based immunization program \citep{Casenas2025}, but uptake remains sharply uneven across local government units (LGUs), with particularly low rates in poorer peri-urban and rural jurisdictions where preventable disease risk is highest \citep{Collado2019}. Because these low-income LGUs are also where the Department of Social Welfare and Development's National Household Targeting System for Poverty Reduction (Listahanan) has conducted comprehensive household assessments, the study population can be characterized using existing poverty data without requiring costly baseline surveys. Understanding which constraints bind most strongly in these low-uptake settings is essential for cost-effective policy design.
+
+This proposal seeks funding for a pilot cluster-randomized study in low-income LGUs surrounding Metro Manila (e.g., Rizal, Bulacan, Cavite, and Laguna provinces) to identify whether (1) trust and misinformation, (2) consent frictions, or (3) last-mile delivery failures constitute the primary binding constraint to HPV vaccination uptake.
+
+Three classes of constraints may explain low vaccination uptake in these settings. First, parental mistrust of vaccine information sources, which intensified in the Philippines by the 2017 Dengvaxia controversy, can severely damage public confidence in government immunization programs \citep{Larson2018}. This may reduce perceived benefits of vaccination although services are free. A growing literature in development economics demonstrates that the identity and credibility of information sources can influence health behavior \citep{Dupas2011, Alatas2019, Banerjee2020}. For vaccination specifically, trust in healthcare providers is among the strongest predictors of uptake \citep{Zha2025}, and community-level engagement strategies have shown promise in other low- and middle-income countries (LMIC) \citep{AbereseAko2023}.
+
+Second, even while parents hold favorable attitudes, administrative frictions such as lengthy consent forms, unclear schedules, and active opt-in requirements can prevent intentions from translating into action. The behavioral economics literature documents notable effects of simplification, defaults, and implementation planning on vaccination behavior \citep{Milkman2021, Brewer2017, Giese2023}. In a $2\times 2$ factorial RCT, \citet{Giese2023} found that ease-of-access nudges significantly increased vaccination-related behavior among hesitant individuals, while risk-related information alone did not.
+
+Third, supply-side failures, such as canceled vaccination sessions, insufficient staffing, limited follow-up for absent students, can prevent vaccination despite parent consent \citep{UlepUy2021}. The health service delivery literature emphasizes that demand-side interventions may have limited impact when supply-side execution is unreliable \citep{Banerjee2010, Das2014}.
+
+Existing administrative data in the Philippines cannot distinguish which of these constraints binds most strongly in practice. This study aims to experimentally decompose uptake into demand-side (trust and friction) and supply-side components (delivery capacity), leveraging a factorial design that highlights not only main effects but also the interaction structure among constraints. This diagnostic approach can inform whether the Department of Health ought to prioritize information campaigns, process reform, or operational support---or some combination---when allocating limited resources.
+
+\section*{Methodology}
+
+From an economic perspective, vaccination requires two conditions to be jointly satisfied: (i) parental demand reflected in consent and (ii) successful delivery reflected in execution of vaccination sessions. Observed uptake for child $i$ in school $s$ can be written as
+\[
+Y_{is} = D_{is} \times S_s,
+\]
+where $D_{is} \in \{0,1\}$ indicates parental consent and $S_s \in \{0,1\}$ indicates successful execution of a vaccination session at school $s$.
+
+Parental consent is modeled as a latent utility decision
+\[
+U_{is} = B_0 \cdot g(\psi_{is}) - C_{is} - \tau_{is},
+\]
+where $B_0$ denotes baseline perceived benefits of vaccination, $g(\psi_{is})$ is a decreasing function of mistrust or misinformation $\psi_{is}$ with $g'(\cdot) < 0$, $C_{is}$ denotes monetary costs (approximately zero in this context), and $\tau_{is}$ captures transaction or friction costs such as paperwork, time, and attention. Consent occurs when
+\[
+D_{is} = \ind\{U_{is} \geq 0\}.
+\]
+The trust or messenger intervention reduces $\psi_{is}$ by strengthening source credibility, thereby heightening perceived benefits and consent. The consent-friction intervention reduces $\tau_{is}$, allowing trusted information to translate into action.
+
+Delivery success depends on the operational capacity of vaccination teams. Let delivery success be probabilistic such that
+\[
+\Pr(S_s = 1) = h(K_s),
+\]
+where $K_s$ denotes operational capacity and $h'(\cdot) > 0$. We define potential operational capacity under conditional operational support as
+\[
+K_s(1) = K_{0,s} + \kappa, \qquad K_s(0) = K_{0,s},
+\]
+where $K_{0,s}$ denotes baseline capacity and $\kappa > 0$ captures the expansion in capacity induced by conditional operational support. Observed capacity is given by
+\[
+K_s = K_s(0) + C_s\bigl(K_s(1) - K_s(0)\bigr),
+\]
+where $C_s \in \{0,1\}$ indicates eligibility for conditional operational support. Support is released only upon verification that vaccination sessions and required follow-up activities are executed, ensuring that the intervention relaxes delivery constraints without conditioning on outcomes.
+
+Expected vaccination uptake can therefore be written as
+\[
+\mathbb{E}[Y_{is}] = \Pr(D_{is} = 1) \times \Pr\bigl(S_s(C_s) = 1\bigr).
+\]
+This formulation implies that even when trusted information encourages consent, delivery constraints may limit realized uptake. It also implies that trust, friction, and delivery constraints may operate as complements or substitutes. The marginal effect of increasing consent on expected uptake satisfies
+\[
+\frac{\partial \mathbb{E}[Y_{is}]}{\partial \Pr(D_{is} = 1)} = \Pr\bigl(S_s(C_s) = 1\bigr),
+\]
+which is small when delivery probability is low. This comparative static motivates the factorial design. Testing demand-side interventions in isolation may understate their potential if supply-side constraints bind, while relaxing delivery constraints alone may have limited impact if parental consent remains low.
+
+\section*{Experimental Design}
+
+The study implements a $2 \times 2$ factorial cluster-randomized pilot across approximately 8--10 LGUs, each contributing 4 public elementary schools, for a total of 32--40 schools. Randomization occurs at the school level with blocking within LGU to control for local governance, socio-economic conditions, and health system capacity. Schools are assigned to one of four arms:
+
+\begin{enumerate}
+    \item \textbf{Control}: Existing consent forms, messaging, and delivery procedures.
+    \item \textbf{Trust/messenger}: Vaccine information delivered with joint endorsement from school personnel and local health workers, explicitly designed to bolster source credibility. Materials address common misconceptions about vaccine safety and fertility using locally trusted voices.
+    \item \textbf{Consent-friction reduction}: Simplified one-page consent form, a clearly stated default vaccination date, and structured same-day consent collection, drawing on evidence that simplification and implementation planning support follow-through \citep{Milkman2021, Brewer2017}.
+    \item \textbf{Combined}: Both trust and friction interventions.
+\end{enumerate}
+
+The pilot additionally tests a delivery-side intervention. Vaccination teams receive conditional operational support covering transport, printing, and overtime, which is released only upon verification that scheduled vaccination sessions and follow-up activities are executed.
+
+The primary outcome is administratively verified HPV vaccination uptake, measured by matching school enrollment rosters to vaccination logs maintained by municipal or city health offices. Secondary outcomes include consent form return rates, attendance on vaccination day, completion of the two-dose schedule, and implementation fidelity (measured via checklists completed by field coordinators). Linking these administrative vaccination records to household-level poverty indicators from DSWD's Listahanan database enables the study to examine whether treatment effects vary systematically by socioeconomic status---for example, whether trust interventions are more effective among households identified as poor, or whether friction reduction matters more for families with lower parental education---without conducting new household surveys.
+
+With 32--40 schools and an estimated 50--100 Grade~4 students per school (1,600--4,000 students), the pilot is not designed to produce definitive impact estimates. Rather, its objectives are to: (a) estimate baseline uptake rates and intra-cluster correlations to inform power calculations for a subsequent full-scale trial; (b) assess whether treatment effects are in the expected direction and of plausible magnitude; (c) evaluate implementation fidelity, contamination risk across schools within LGUs, and operational feasibility; and (d) identify which constraint (trust, friction, or delivery) appears to bind most strongly.
+
+\section*{Discussion}
+
+The factorial design generates policy-relevant evidence under multiple possible outcomes. If the trust/messenger intervention produces large effects and friction reduction adds little, misinformation is the binding constraint and policy should prioritize credible information campaigns. If friction reduction dominates, demand exists but administrative barriers block action, pointing toward process reform. If the combined arm shows super-additive effects, trust and friction are complements. If neither demand-side intervention moves uptake but the delivery intervention does, the binding constraint is on the supply side. Each configuration has distinct and actionable policy implications.
+
+All interventions are embedded in the existing school-based immunization system and require no new infrastructure: trust materials use existing personnel as messengers, the simplified consent form replaces the existing form, and operational support works through existing vaccination teams. If effective, these interventions can be incorporated into Department of Health operational guidelines at minimal marginal cost, enabling rollout to all LGUs implementing the school-based program. The factorial design identifies which combination yields the highest uptake per peso spent, directly informing cost-effective national scale-up.
+
+\section*{Conclusion}
+
+The pilot would be timed to align with the school-based immunization calendar. This involves (1) LGU partnerships, randomization, and training; (2) intervention materials and consent forms; (3) vaccination campaign days; (4) mop-up sessions and fidelity data collection; (5) data reconciliation, cleaning, and preliminary analysis. Note that exploratory travel is required to establish relationships with LGU health offices and school administrators in the target provinces.
+
+The total budget request is \$[XX,XXX]. Major cost categories include: (1) field coordination; (2) printing of messaging materials, simplified consent forms, and fidelity checklists; (3) local travel for monitoring visits; and (4) conditional operational support to vaccination teams in remote LGUs, released only upon verification that sessions are executed.
+
+\bibliographystyle{plainnat}  % Change to aer on Overleaf if using AER template
+\bibliography{references}
+
+\end{document}
