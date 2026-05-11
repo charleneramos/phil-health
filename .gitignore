@@ -6,3 +6,9 @@
 *.zip
 *.Rhistory
 *.DS_Store
+
+articles/*
+data/raw/*
+data/int/*
+
+code/dhs_data.R
